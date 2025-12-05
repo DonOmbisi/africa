@@ -8,6 +8,7 @@ import CountryExplorer from "./components/CountryExplorer";
 import LocationChat from "./components/LocationChat";
 import Marketplace from "./components/Marketplace";
 import SocialHub from "./components/SocialHub";
+import BackgroundMusic from "./components/BackgroundMusic";
 import {
   Compass,
   Gem,
@@ -235,6 +236,9 @@ export default function Home() {
           ← Back to Africa Map
         </button>
       )}
+
+      {/* Background Music */}
+      <BackgroundMusic />
     </div>
   );
 }

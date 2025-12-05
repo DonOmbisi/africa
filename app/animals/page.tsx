@@ -118,7 +118,7 @@ export default function AnimalsShowcase() {
             far={20}
             position={[0, 0, 0]}
           />
-          <Environment preset="sunset" />
+          {/* Environment removed - using basic lighting instead */}
         </Suspense>
         <OrbitControls enablePan enableZoom enableRotate />
       </Canvas>

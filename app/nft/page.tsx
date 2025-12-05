@@ -21,6 +21,7 @@ import {
 } from "../lib/safariverse-nft";
 import { WalletProvider, useWallet } from "../lib/wallet-provider";
 import WalletModal from "../components/WalletModal";
+import BackgroundMusic from "../components/BackgroundMusic";
 import { ArrowLeft, X, Share2, Plus } from "lucide-react";
 
 function NftModel({ src }: { src: string }) {
@@ -86,7 +87,7 @@ function NftCard({
                 intensity={0.6}
                 color="#FFD700"
               />
-              <Environment preset="sunset" />
+              {/* Environment removed - using basic lighting instead */}
               <Bounds fit clip observe margin={1.15}>
                 <group scale={[0.95, 0.95, 0.95]}>
                   <Center>
@@ -515,7 +516,7 @@ function NftPageContent() {
                       intensity={0.6}
                       color="#FFD700"
                     />
-                    <Environment preset="sunset" />
+                    {/* Environment removed - using basic lighting instead */}
                     <Bounds fit clip observe margin={1.1}>
                       <group scale={[1.05, 1.05, 1.05]}>
                         <Center>
@@ -766,6 +767,9 @@ function MintNftModal({
           </div>
         </div>
       </div>
+
+      {/* Background Music */}
+      <BackgroundMusic initialVolume={0.25} />
     </div>
   );
 }

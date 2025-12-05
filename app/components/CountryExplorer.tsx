@@ -441,7 +441,7 @@ export default function CountryExplorer({
           <pointLight position={[-10, 5, -10]} intensity={0.5} />
 
           {/* Environment */}
-          <Environment preset="sunset" />
+          {/* Environment removed - using basic lighting instead */}
 
           {/* Ground */}
           <mesh position={[0, -1, 0]} rotation={[-Math.PI / 2, 0, 0]}>

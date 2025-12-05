@@ -43,6 +43,7 @@ import {
 } from "lucide-react";
 import BlockchainGameUI from "../../components/BlockchainGameUI";
 import RealtimeRewards from "../../components/RealtimeRewards";
+import BackgroundMusic from "../../components/BackgroundMusic";
 // Converted R3F animal models (GLB -> components)
 // Animal models removed from scene
 import { Model as TreeLarge } from "../../components/env/TreeLarge";
@@ -1960,7 +1961,7 @@ const GameScene = React.memo(function GameScene({
       <hemisphereLight args={["#e8e0c1", "#1a2a1a", 0.35]} />
       <directionalLight position={[8, 10, 5]} intensity={1.2} />
 
-      <Environment preset="sunset" background={false} />
+      {/* Environment removed - using basic lighting instead */}
       {/* Soft volumetric clouds + rainbow asset */}
       <group position={[0, 15, -18]} scale={[3.2, 3.2, 3.2]}>
         <RainbowWithClouds />
@@ -3192,6 +3193,9 @@ export default function GamePage() {
           </Suspense>
         </Canvas>
       </div>
+
+      {/* Background Music */}
+      <BackgroundMusic initialVolume={0.2} />
     </>
   );
 }

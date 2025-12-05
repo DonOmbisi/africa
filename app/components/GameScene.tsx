@@ -119,7 +119,7 @@ export default function GameScene() {
             inclination={0}
             azimuth={0.25}
           />
-          <Environment preset="sunset" />
+          {/* Environment removed - using Sky component instead */}
 
           {/* 3D Scene */}
           <AfricanVillage />

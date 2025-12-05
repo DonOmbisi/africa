@@ -652,7 +652,7 @@ export default function AfricaMap({ onCountrySelect }: AfricaMapProps) {
           />
 
           {/* Sunset Environment */}
-          <Environment preset="sunset" />
+          {/* Environment removed - using basic lighting instead */}
 
           {/* Africa continent */}
           <AfricaContinent />
