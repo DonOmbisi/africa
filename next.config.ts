@@ -28,8 +28,6 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
-  // Add empty turbopack config to silence warning
-  turbopack: {},
   images: {
     remotePatterns: [
       {
