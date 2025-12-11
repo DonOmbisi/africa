@@ -542,14 +542,14 @@ export default function BlockchainGameUI({
         }
       `}</style>
 
-      {/* Blockchain Wallet Panel - Matching Native Game UI */}
-      <div className="absolute top-70 left-3 z-10 bg-black/60 backdrop-blur-lg p-4 rounded-xl border border-green-500/30 text-green-100 max-w-xs">
+      {/* Blockchain Wallet Panel - Matching Safari dark HUD */}
+      <div className="absolute top-70 left-3 z-10 glass-effect-dark border border-amber-500/40 text-emerald-100 max-w-xs rounded-xl shadow-xl">
         <div className="space-y-2">
           {/* Header */}
           <div className="flex items-center justify-between">
-            <h3 className="font-semibold mb-2 flex items-center gap-2">
-              <Wallet className="w-4 h-4 text-yellow-400" />
-              Token
+            <h3 className="font-display text-sm font-semibold mb-2 flex items-center gap-2 text-amber-100">
+              <Wallet className="w-4 h-4 text-amber-400" />
+              Token Wallet
             </h3>
           </div>
 
@@ -559,7 +559,7 @@ export default function BlockchainGameUI({
               <button
                 onClick={connectWallet}
                 disabled={walletState.loading || !gameBlockchain}
-                className="w-full px-3 py-2 bg-gradient-to-r from-orange-600 to-yellow-600 hover:from-orange-700 hover:to-yellow-700 disabled:from-gray-600 disabled:to-gray-700 text-white rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2"
+                className="w-full px-3 py-2 bg-gradient-to-r from-amber-600 to-orange-500 hover:from-amber-500 hover:to-orange-400 disabled:from-slate-700 disabled:to-slate-800 text-white rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2 shadow-md"
               >
                 {walletState.loading ? (
                   <Loader className="w-4 h-4 animate-spin" />
@@ -577,8 +577,8 @@ export default function BlockchainGameUI({
               {/* Connected Status */}
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                  <span className="text-green-300">🦊 MetaMask Connected</span>
+                  <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                  <span className="text-emerald-200">🦊 MetaMask Connected</span>
                 </div>
                 <button
                   onClick={disconnectWallet}
@@ -590,7 +590,7 @@ export default function BlockchainGameUI({
 
               {/* Token Balance */}
               <div className="flex items-center gap-2">
-                <Coins className="w-4 h-4 text-yellow-400" />
+                <Coins className="w-4 h-4 text-amber-400" />
                 <span>
                   SAFARI: {(walletState.survivalTokenBalance / 100).toFixed(1)}
                 </span>
@@ -598,15 +598,15 @@ export default function BlockchainGameUI({
 
               {/* NFT Count */}
               <div className="flex items-center gap-2">
-                <Trophy className="w-4 h-4 text-blue-400" />
+                <Trophy className="w-4 h-4 text-emerald-300" />
                 <span>Achievement NFTs: {walletState.nftCount}</span>
               </div>
 
               {/* Session Status */}
               {currentSession ? (
                 <div className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-green-400" />
-                  <span className="text-green-300">
+                  <Zap className="w-4 h-4 text-emerald-400" />
+                  <span className="text-emerald-200">
                     🎮 Earning: +
                     {(
                       Math.floor(gameState.survivalTime / 60) +
@@ -619,7 +619,7 @@ export default function BlockchainGameUI({
                 <div className="space-y-1">
                   <button
                     onClick={startGameSession}
-                    className="w-full px-3 py-2 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2"
+                    className="w-full px-3 py-2 bg-gradient-to-r from-emerald-600 to-amber-500 hover:from-emerald-500 hover:to-amber-400 text-white rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2 shadow-md"
                   >
                     <Star className="w-4 h-4" />
                     Start Earning Session
@@ -635,12 +635,12 @@ export default function BlockchainGameUI({
       {/* Rewards Modal */}
       {rewardState.showRewardModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-gradient-to-br from-purple-900/90 via-blue-900/90 to-purple-900/90 border-2 border-purple-500 rounded-2xl p-6 max-w-md w-full text-white">
+          <div className="bg-gradient-to-br from-[#020617]/95 via-[#111827]/95 to-[#3b2715]/95 border-2 border-amber-500/60 rounded-2xl p-6 max-w-md w-full text-white shadow-2xl glass-effect-dark">
             <div className="text-center space-y-4">
               {/* Header */}
               <div className="space-y-2">
                 <div className="text-4xl">🎉</div>
-                <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-200 to-blue-200 bg-clip-text text-transparent">
+                <h2 className="font-display text-2xl font-bold bg-gradient-to-r from-amber-200 via-orange-200 to-emerald-200 bg-clip-text text-transparent">
                   Rewards Earned!
                 </h2>
               </div>
@@ -649,9 +649,9 @@ export default function BlockchainGameUI({
               <div className="space-y-3">
                 {/* Tokens */}
                 {rewardState.tokensEarned > 0 && (
-                  <div className="flex items-center justify-between bg-yellow-500/20 border border-yellow-500/30 rounded-lg p-3">
+                  <div className="flex items-center justify-between bg-amber-500/15 border border-amber-400/50 rounded-lg p-3">
                     <div className="flex items-center gap-2">
-                      <Coins className="w-5 h-5 text-yellow-400" />
+                      <Coins className="w-5 h-5 text-amber-300" />
                       <span>SAFARI Tokens</span>
                     </div>
                     <span className="font-bold text-yellow-400">
@@ -662,9 +662,9 @@ export default function BlockchainGameUI({
 
                 {/* NFT */}
                 {rewardState.nftMinted && (
-                  <div className="flex items-center justify-between bg-blue-500/20 border border-blue-500/30 rounded-lg p-3">
+                  <div className="flex items-center justify-between bg-emerald-500/15 border border-emerald-400/40 rounded-lg p-3">
                     <div className="flex items-center gap-2">
-                      <Trophy className="w-5 h-5 text-blue-400" />
+                      <Trophy className="w-5 h-5 text-emerald-300" />
                       <span>Achievement NFT</span>
                     </div>
                     <span className="font-bold text-blue-400">
@@ -676,7 +676,7 @@ export default function BlockchainGameUI({
                 {/* Achievements */}
                 {rewardState.achievements.length > 0 && (
                   <div className="space-y-2">
-                    <h3 className="text-sm font-semibold text-purple-300">
+                    <h3 className="text-sm font-semibold text-amber-200">
                       New Achievements:
                     </h3>
                     <div className="space-y-1">
@@ -685,7 +685,7 @@ export default function BlockchainGameUI({
                         return (
                           <div
                             key={achievementId}
-                            className="flex items-center gap-2 bg-purple-500/20 border border-purple-500/30 rounded p-2"
+                            className="flex items-center gap-2 bg-amber-500/10 border border-amber-400/30 rounded p-2"
                           >
                             <Shield className="w-4 h-4 text-purple-400" />
                             <div className="text-left">
@@ -707,7 +707,7 @@ export default function BlockchainGameUI({
               {/* Transaction IDs */}
               {rewardState.transactionIds.length > 0 && (
                 <div className="space-y-2">
-                  <h3 className="text-sm font-semibold text-gray-300">
+                  <h3 className="text-sm font-semibold text-slate-200">
                     Transaction IDs:
                   </h3>
                   <div className="space-y-1">
@@ -716,7 +716,7 @@ export default function BlockchainGameUI({
                         key={index}
                         className="flex items-center gap-2 text-xs"
                       >
-                        <span className="font-mono bg-gray-800 px-2 py-1 rounded">
+                        <span className="font-mono bg-slate-900/80 px-2 py-1 rounded">
                           {txId.substring(0, 20)}...
                         </span>
                         <button
@@ -733,7 +733,7 @@ export default function BlockchainGameUI({
                           href={`https://hashscan.io/testnet/transaction/${txId}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-blue-400 hover:text-blue-300"
+                          className="text-emerald-300 hover:text-emerald-200"
                         >
                           <ExternalLink className="w-3 h-3" />
                         </a>
@@ -751,7 +751,7 @@ export default function BlockchainGameUI({
                     showRewardModal: false,
                   }))
                 }
-                className="w-full px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white rounded-lg font-medium transition-all duration-300"
+                className="w-full px-4 py-2 bg-gradient-to-r from-amber-600 via-orange-600 to-emerald-600 hover:from-amber-500 hover:via-orange-500 hover:to-emerald-500 text-white rounded-lg font-medium transition-all duration-300 shadow-md"
               >
                 Awesome!
               </button>
@@ -768,7 +768,7 @@ export default function BlockchainGameUI({
             return (
               <div
                 key={`${achievementId}-${index}-${Date.now()}`}
-                className="bg-black/80 backdrop-blur-lg border border-green-500/50 rounded-lg p-3 text-green-100 shadow-xl max-w-64"
+                className="glass-effect-dark border border-amber-500/50 rounded-lg p-3 text-emerald-100 shadow-xl max-w-64 bg-black/80"
                 style={{
                   animation:
                     "slideInFromRight 0.3s ease-out, fadeOutRight 0.5s ease-in 3s forwards",

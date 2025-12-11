@@ -143,20 +143,20 @@ export default function Marketplace() {
   ];
 
   return (
-    <div className="h-full bg-gradient-to-br from-amber-50 via-orange-50 to-red-50 p-6 overflow-y-auto">
+    <div className="h-full bg-gradient-to-b from-[#020617] via-[#111827] to-[#3b2715] african-pattern p-6 overflow-y-auto">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-amber-900 mb-2">
+          <h1 className="font-display text-4xl font-bold bg-gradient-to-r from-amber-200 via-orange-200 to-emerald-200 bg-clip-text text-transparent mb-2">
             African NFT Marketplace
           </h1>
-          <p className="text-orange-700">
+          <p className="text-orange-100">
             Discover and trade unique African cultural artifacts
           </p>
         </div>
 
         {/* Search and Filters */}
-        <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+        <div className="glass-effect-dark rounded-xl shadow-xl p-6 mb-8 border border-amber-500/30">
           <div className="flex flex-col lg:flex-row gap-4">
             {/* Search */}
             <div className="flex-1">
@@ -167,7 +167,7 @@ export default function Marketplace() {
                   placeholder="Search NFTs..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-3 bg-black/40 border border-amber-500/30 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-orange-50 placeholder:text-slate-400"
                 />
               </div>
             </div>
@@ -180,8 +180,8 @@ export default function Marketplace() {
                   onClick={() => setSelectedCategory(category.id)}
                   className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                     selectedCategory === category.id
-                      ? "bg-amber-500 text-white"
-                      : "bg-gray-200 text-gray-700 hover:bg-amber-200"
+                      ? "bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md"
+                      : "bg-black/40 text-orange-100 hover:bg-black/60 border border-amber-500/20"
                   }`}
                 >
                   {category.label}
@@ -202,13 +202,13 @@ export default function Marketplace() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
-                  transition={{ delay: index * 0.1 }}
-                  className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer"
+                  transition={{ delay: index * 0.08 }}
+                  className="glass-effect-dark rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow cursor-pointer border border-amber-500/30"
                   onClick={() => setSelectedNFT(nft)}
                 >
                   {/* NFT Image */}
-                  <div className="relative h-48 bg-gradient-to-br from-amber-200 to-orange-300 flex items-center justify-center">
-                    <div className="w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
+                  <div className="relative h-48 bg-gradient-to-br from-amber-500/40 via-orange-500/30 to-emerald-500/30 flex items-center justify-center">
+                    <div className="w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
                       <Crown className="w-12 h-12 text-white" />
                     </div>
 
@@ -216,7 +216,7 @@ export default function Marketplace() {
                     <div
                       className={`absolute top-3 right-3 ${
                         rarityColors[nft.rarity]
-                      } text-white px-2 py-1 rounded-full text-xs font-medium flex items-center gap-1`}
+                      } text-white px-2 py-1 rounded-full text-xs font-medium flex items-center gap-1 shadow-md`}
                     >
                       <RarityIcon className="w-3 h-3" />
                       {nft.rarity}
@@ -225,38 +225,38 @@ export default function Marketplace() {
 
                   {/* NFT Info */}
                   <div className="p-4">
-                    <h3 className="font-bold text-lg text-gray-900 mb-1">
+                    <h3 className="font-bold text-lg text-amber-50 mb-1">
                       {nft.name}
                     </h3>
-                    <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+                    <p className="text-orange-100 text-sm mb-3 line-clamp-2">
                       {nft.description}
                     </p>
 
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="text-2xl font-bold text-amber-600">
+                        <span className="text-2xl font-bold text-amber-400">
                           {nft.price}
                         </span>
-                        <span className="text-gray-500 font-medium">
+                        <span className="text-orange-200 font-medium">
                           {nft.currency}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <button className="flex items-center gap-1 text-gray-500 hover:text-red-500 transition-colors">
+                        <button className="flex items-center gap-1 text-orange-200 hover:text-red-400 transition-colors">
                           <Heart className="w-4 h-4" />
                           <span className="text-sm">{nft.likes}</span>
                         </button>
-                        <button className="flex items-center gap-1 text-gray-500 hover:text-blue-500 transition-colors">
+                        <button className="flex items-center gap-1 text-orange-200 hover:text-emerald-400 transition-colors">
                           <Eye className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
 
-                    <div className="mt-3 pt-3 border-t border-gray-100">
-                      <p className="text-sm text-gray-500">
+                    <div className="mt-3 pt-3 border-t border-amber-500/20">
+                      <p className="text-sm text-orange-200">
                         by{" "}
-                        <span className="font-medium text-amber-700">
+                        <span className="font-medium text-amber-300">
                           {nft.owner}
                         </span>
                       </p>
@@ -276,24 +276,24 @@ export default function Marketplace() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
             onClick={() => setSelectedNFT(null)}
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+              className="glass-effect-dark rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-amber-500/40"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="p-6">
                 <div className="flex justify-between items-start mb-4">
-                  <h2 className="text-2xl font-bold text-gray-900">
+                  <h2 className="text-2xl font-bold text-amber-50">
                     {selectedNFT.name}
                   </h2>
                   <button
                     onClick={() => setSelectedNFT(null)}
-                    className="text-gray-500 hover:text-gray-700"
+                    className="text-orange-200 hover:text-white"
                   >
                     <svg
                       className="w-6 h-6"
@@ -312,41 +312,41 @@ export default function Marketplace() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="bg-gradient-to-br from-amber-200 to-orange-300 h-64 rounded-lg flex items-center justify-center">
-                    <div className="w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
+                  <div className="bg-gradient-to-br from-amber-500/40 via-orange-500/30 to-emerald-500/30 h-64 rounded-lg flex items-center justify-center">
+                    <div className="w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
                       <Crown className="w-12 h-12 text-white" />
                     </div>
                   </div>
 
                   <div>
-                    <p className="text-gray-600 mb-4">
+                    <p className="text-orange-100 mb-4">
                       {selectedNFT.description}
                     </p>
 
                     <div className="space-y-3">
                       <div className="flex justify-between">
-                        <span className="text-gray-500">Price:</span>
-                        <span className="font-bold text-2xl text-amber-600">
+                        <span className="text-orange-200">Price:</span>
+                        <span className="font-bold text-2xl text-amber-400">
                           {selectedNFT.price} {selectedNFT.currency}
                         </span>
                       </div>
 
                       <div className="flex justify-between">
-                        <span className="text-gray-500">Owner:</span>
-                        <span className="font-medium text-amber-700">
+                        <span className="text-orange-200">Owner:</span>
+                        <span className="font-medium text-amber-300">
                           {selectedNFT.owner}
                         </span>
                       </div>
 
                       <div className="flex justify-between">
-                        <span className="text-gray-500">Category:</span>
+                        <span className="text-orange-200">Category:</span>
                         <span className="capitalize font-medium">
                           {selectedNFT.category}
                         </span>
                       </div>
 
                       <div className="flex justify-between">
-                        <span className="text-gray-500">Rarity:</span>
+                        <span className="text-orange-200">Rarity:</span>
                         <span
                           className={`px-2 py-1 rounded-full text-white text-sm font-medium ${
                             rarityColors[selectedNFT.rarity]
@@ -358,10 +358,10 @@ export default function Marketplace() {
                     </div>
 
                     <div className="mt-6 space-y-3">
-                      <button className="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white py-3 rounded-lg font-semibold hover:from-amber-600 hover:to-orange-600 transition-colors">
+                      <button className="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white py-3 rounded-lg font-semibold hover:from-amber-400 hover:to-orange-400 transition-colors shadow-md">
                         Buy Now
                       </button>
-                      <button className="w-full border-2 border-amber-500 text-amber-600 py-3 rounded-lg font-semibold hover:bg-amber-50 transition-colors">
+                      <button className="w-full border-2 border-amber-400 text-amber-200 py-3 rounded-lg font-semibold hover:bg-amber-500/10 transition-colors">
                         Make Offer
                       </button>
                     </div>

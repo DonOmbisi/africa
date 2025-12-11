@@ -34,36 +34,53 @@ export default function GameUI({ onNavigate, activeSection }: GameUIProps) {
     <div className="absolute inset-0 pointer-events-none">
       {/* Top Navigation Bar */}
       <div className="absolute top-0 left-0 right-0 z-10 pointer-events-auto">
-        <div className="bg-gradient-to-r from-amber-800 via-orange-700 to-red-800 backdrop-blur-md bg-opacity-90 p-4">
+        <div className="bg-gradient-to-r from-[#020617] via-[#111827] to-[#3b2715] glass-effect-dark border-b border-amber-500/40 p-4">
           <div className="flex items-center justify-between max-w-7xl mx-auto">
             {/* Logo */}
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
+              <div className="w-10 h-10 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center shadow-lg animate-pulse-glow">
                 <Crown className="w-6 h-6 text-white" />
               </div>
-              <h1 className="text-2xl font-bold text-white">SafariVerse</h1>
+              <h1 className="font-display text-2xl font-bold bg-gradient-to-r from-amber-200 via-orange-200 to-rose-200 bg-clip-text text-transparent">
+                SafariVerse
+              </h1>
             </div>
 
             {/* User Stats */}
             <div className="flex items-center space-x-6 text-white">
-              <div className="flex items-center space-x-2">
-                <Star className="w-5 h-5 text-yellow-400" />
-                <span className="font-semibold">1,250</span>
+              <div className="flex flex-col items-start space-y-1">
+                <div className="flex items-center space-x-2">
+                  <Star className="w-5 h-5 text-yellow-400" />
+                  <span className="font-semibold">1,250</span>
+                </div>
+                <div className="w-full h-0.5 rounded-full bg-yellow-400/30">
+                  <div className="h-full w-2/3 rounded-full bg-yellow-400" />
+                </div>
               </div>
-              <div className="flex items-center space-x-2">
-                <Zap className="w-5 h-5 text-blue-400" />
-                <span className="font-semibold">500</span>
+              <div className="flex flex-col items-start space-y-1">
+                <div className="flex items-center space-x-2">
+                  <Zap className="w-5 h-5 text-blue-400" />
+                  <span className="font-semibold">500</span>
+                </div>
+                <div className="w-full h-0.5 rounded-full bg-sky-400/30">
+                  <div className="h-full w-1/2 rounded-full bg-sky-400" />
+                </div>
               </div>
-              <div className="flex items-center space-x-2">
-                <Heart className="w-5 h-5 text-red-400" />
-                <span className="font-semibold">Level 12</span>
+              <div className="flex flex-col items-start space-y-1">
+                <div className="flex items-center space-x-2">
+                  <Heart className="w-5 h-5 text-red-400" />
+                  <span className="font-semibold">Level 12</span>
+                </div>
+                <div className="w-full h-0.5 rounded-full bg-red-400/30">
+                  <div className="h-full w-3/4 rounded-full bg-red-400" />
+                </div>
               </div>
             </div>
 
             {/* Menu Toggle */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-white hover:text-yellow-300 transition-colors"
+              className="text-white hover:text-amber-300 transition-colors"
             >
               <svg
                 className="w-6 h-6"
@@ -106,8 +123,8 @@ export default function GameUI({ onNavigate, activeSection }: GameUIProps) {
                       }}
                       className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200 ${
                         activeSection === item.id
-                          ? "bg-yellow-500 text-amber-900 shadow-lg"
-                          : "text-white hover:bg-orange-700 hover:text-yellow-200"
+                          ? "bg-gradient-to-r from-amber-500 to-orange-500 text-amber-950 shadow-lg"
+                          : "text-white/90 hover:bg-white/10 hover:text-amber-200"
                       }`}
                     >
                       <Icon className="w-5 h-5" />
@@ -136,31 +153,31 @@ export default function GameUI({ onNavigate, activeSection }: GameUIProps) {
 
       {/* Bottom Action Bar */}
       <div className="absolute bottom-0 left-0 right-0 z-10 pointer-events-auto">
-        <div className="bg-gradient-to-r from-amber-800 via-orange-700 to-red-800 backdrop-blur-md bg-opacity-90 p-4">
+        <div className="bg-gradient-to-r from-[#020617] via-[#111827] to-[#3b2715] glass-effect-dark border-t border-amber-500/30 p-4">
           <div className="flex items-center justify-center space-x-8 max-w-4xl mx-auto">
-            <button className="flex flex-col items-center space-y-1 text-white hover:text-yellow-300 transition-colors">
-              <div className="w-12 h-12 bg-amber-600 rounded-full flex items-center justify-center">
+            <button className="flex flex-col items-center space-y-1 text-white hover:text-amber-300 transition-colors">
+              <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
                 <Users className="w-6 h-6" />
               </div>
               <span className="text-xs font-medium">Players</span>
             </button>
 
-            <button className="flex flex-col items-center space-y-1 text-white hover:text-yellow-300 transition-colors">
-              <div className="w-12 h-12 bg-orange-600 rounded-full flex items-center justify-center">
+            <button className="flex flex-col items-center space-y-1 text-white hover:text-amber-300 transition-colors">
+              <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
                 <ShoppingBag className="w-6 h-6" />
               </div>
               <span className="text-xs font-medium">Market</span>
             </button>
 
-            <button className="flex flex-col items-center space-y-1 text-white hover:text-yellow-300 transition-colors">
-              <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center">
+            <button className="flex flex-col items-center space-y-1 text-white hover:text-amber-300 transition-colors">
+              <div className="w-12 h-12 bg-gradient-to-br from-rose-500 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
                 <MessageCircle className="w-6 h-6" />
               </div>
               <span className="text-xs font-medium">Chat</span>
             </button>
 
-            <button className="flex flex-col items-center space-y-1 text-white hover:text-yellow-300 transition-colors">
-              <div className="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
+            <button className="flex flex-col items-center space-y-1 text-white hover:text-amber-300 transition-colors">
+              <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-full flex items-center justify-center shadow-lg">
                 <Star className="w-6 h-6" />
               </div>
               <span className="text-xs font-medium">NFTs</span>

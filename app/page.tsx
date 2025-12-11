@@ -119,31 +119,23 @@ export default function Home() {
 
   return (
     <div
-      className={`relative w-full h-screen overflow-hidden ${
-        currentView === "map" ? "" : ""
-      }`}
+      className={`relative w-full h-screen overflow-hidden bg-gradient-to-b from-[#020617] via-[#111827] to-[#3b2715] african-pattern`}
       style={{ touchAction: "none" }}
     >
-      {/* Sky background with clouds - only show when not on map view */}
-      {currentView !== "map" && (
-        <div
-          aria-hidden
-          className="absolute inset-0 z-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at 20% 15%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.6) 20%, rgba(255,255,255,0) 45%), " +
-              "radial-gradient(ellipse at 70% 25%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.55) 22%, rgba(255,255,255,0) 46%), " +
-              "radial-gradient(ellipse at 40% 38%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.5) 18%, rgba(255,255,255,0) 42%), " +
-              "radial-gradient(ellipse at 85% 50%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.45) 20%, rgba(255,255,255,0) 44%), " +
-              "linear-gradient(to bottom, #76b6ff 0%, #a7d3ff 50%, #dbefff 100%)",
-            filter: "saturate(1.05)",
-          }}
-        />
-      )}
+      {/* Subtle radial spotlight behind content for depth */}
+      <div
+        aria-hidden
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle at 15% 15%, rgba(251,191,36,0.16) 0, transparent 55%)," +
+            "radial-gradient(circle at 80% 70%, rgba(34,197,94,0.14) 0, transparent 55%)",
+        }}
+      />
       {/* Brand Title */}
       {showBrandTitle && (
-        <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-40 text-center">
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl bg-gradient-to-r from-amber-200 via-yellow-200 to-red-200 bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(255,140,0,0.35)]">
+        <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-40 text-center animate-fade-in-up">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl bg-gradient-to-r from-amber-200 via-orange-200 to-rose-200 bg-clip-text text-transparent text-shadow-dark">
             SafariVerse
           </h1>
         </div>
@@ -151,8 +143,8 @@ export default function Home() {
 
       {/* Decorative Animal Globe - Only show on map view */}
       {currentView === "map" && (
-        <div className="pointer-events-none absolute top-4 left-4 z-30 opacity-80 hover:opacity-100 transition-opacity duration-300">
-          <div className="relative w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 ">
+        <div className="pointer-events-none absolute top-4 left-4 z-30 opacity-90 hover:opacity-100 transition-opacity duration-300">
+          <div className="relative w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 glass-effect-dark rounded-full shadow-xl animate-float">
             <Image
               src="/Gemini_Generated_Image_l2zkqal2zkqal2zk Background Removed.png"
               alt="African Wildlife Globe"
@@ -162,15 +154,15 @@ export default function Home() {
               priority
             />
             {/* Subtle glow effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-amber-400/20 via-orange-400/20 to-red-400/20 rounded-full blur-xl -z-10 animate-pulse"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-400/25 via-orange-500/25 to-emerald-400/25 rounded-full blur-2xl -z-10 animate-pulse"></div>
             {/* Floating particles effect */}
-            <div className="absolute -top-2 -right-2 w-2 h-2 bg-amber-300 rounded-full opacity-60 animate-bounce"></div>
+            <div className="absolute -top-2 -right-2 w-2 h-2 bg-amber-300 rounded-full opacity-70 animate-bounce"></div>
             <div
-              className="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-orange-300 rounded-full opacity-50 animate-bounce"
+              className="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-orange-300 rounded-full opacity-60 animate-bounce"
               style={{ animationDelay: "0.5s" }}
             ></div>
             <div
-              className="absolute top-1/2 -right-3 w-1 h-1 bg-red-300 rounded-full opacity-40 animate-bounce"
+              className="absolute top-1/2 -right-3 w-1 h-1 bg-emerald-300 rounded-full opacity-60 animate-bounce"
               style={{ animationDelay: "1s" }}
             ></div>
           </div>
@@ -181,11 +173,11 @@ export default function Home() {
 
       {/* Navigation Menu - Only show on map view */}
       {currentView === "map" && (
-        <div className="absolute bottom-6 right-6 z-20 bg-black/60 backdrop-blur-lg p-4 rounded-xl border border-amber-500/30 text-orange-100 pointer-events-auto">
-          <div className="flex flex-col gap-2 w-48">
+        <div className="absolute bottom-6 right-6 z-20 glass-effect-dark border border-amber-500/40 text-orange-100 pointer-events-auto rounded-2xl shadow-2xl">
+          <div className="flex flex-col gap-2 w-52 p-4">
             <button
               onClick={() => router.push("/game/nigeria")}
-              className="w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white px-4 py-2 rounded-lg font-medium hover:from-green-600 hover:to-emerald-600 transition-colors shadow-lg flex items-center justify-center gap-2"
+              className="w-full bg-gradient-to-r from-emerald-600 to-amber-500 text-white px-4 py-2 rounded-xl font-medium hover:from-emerald-500 hover:to-amber-400 transition-all duration-200 shadow-lg flex items-center justify-center gap-2"
               aria-label="Explore Safari Adventure"
             >
               <Compass className="w-5 h-5" />
@@ -193,7 +185,7 @@ export default function Home() {
             </button>
             <button
               onClick={() => router.push("/nft")}
-              className="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-white px-4 py-2 rounded-lg font-medium hover:from-orange-600 hover:to-amber-600 transition-colors shadow-lg flex items-center justify-center gap-2"
+              className="w-full bg-gradient-to-r from-amber-600 to-orange-500 text-white px-4 py-2 rounded-xl font-medium hover:from-amber-500 hover:to-orange-400 transition-all duration-200 shadow-lg flex items-center justify-center gap-2"
               aria-label="Open Marketplace"
             >
               <Gem className="w-5 h-5" />
@@ -201,7 +193,7 @@ export default function Home() {
             </button>
             <button
               onClick={() => router.push("/socialhub")}
-              className="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-white px-4 py-2 rounded-lg font-medium hover:from-orange-600 hover:to-amber-600 transition-colors shadow-lg flex items-center justify-center gap-2"
+              className="w-full bg-gradient-to-r from-amber-600 to-rose-500 text-white px-4 py-2 rounded-xl font-medium hover:from-amber-500 hover:to-rose-400 transition-all duration-200 shadow-lg flex items-center justify-center gap-2"
               aria-label="Open Global Social"
             >
               <Globe2 className="w-5 h-5" />
@@ -209,7 +201,7 @@ export default function Home() {
             </button>
             <button
               onClick={() => router.push("/gallery")}
-              className="w-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-4 py-2 rounded-lg font-medium hover:from-indigo-600 hover:to-purple-600 transition-colors shadow-lg flex items-center justify-center gap-2"
+              className="w-full bg-gradient-to-r from-emerald-600 to-teal-500 text-white px-4 py-2 rounded-xl font-medium hover:from-emerald-500 hover:to-teal-400 transition-all duration-200 shadow-lg flex items-center justify-center gap-2"
               aria-label="Open Safari Gallery"
             >
               <ImageIcon className="w-5 h-5" />
@@ -217,7 +209,7 @@ export default function Home() {
             </button>
             <button
               onClick={() => router.push("/social")}
-              className="w-full bg-gradient-to-r from-teal-500 to-cyan-500 text-white px-4 py-2 rounded-lg font-medium hover:from-teal-600 hover:to-cyan-600 transition-colors shadow-lg flex items-center justify-center gap-2"
+              className="w-full bg-gradient-to-r from-slate-700 to-slate-500 text-white px-4 py-2 rounded-xl font-medium hover:from-slate-600 hover:to-slate-400 transition-all duration-200 shadow-lg flex items-center justify-center gap-2"
               aria-label="Open Hedera Playground"
             >
               <MapIcon className="w-5 h-5" />

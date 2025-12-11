@@ -212,28 +212,51 @@ function RotatingGlobe({ onReady }: { onReady?: () => void }) {
   const specTexture = useLoader(THREE.TextureLoader, "/earth_spec.jpg");
   const groupRef = useRef<THREE.Group>(null);
 
-  useFrame((_, delta) => {
-    if (groupRef.current) groupRef.current.rotation.y += delta * 0.02;
+  useFrame((state, delta) => {
+    if (!groupRef.current) return;
+
+    const t = state.clock.elapsedTime;
+    // Slow, constant rotation
+    groupRef.current.rotation.y += delta * 0.015;
+    // Subtle wobble for a more organic feel
+    groupRef.current.rotation.x = Math.sin(t * 0.1) * 0.04;
   });
 
   const radius = 2.2;
   return (
     <group ref={groupRef}>
+      {/* Planet surface */}
       <mesh castShadow receiveShadow>
         <sphereGeometry args={[radius, 64, 64]} />
         <meshPhongMaterial
           map={earthTexture}
           bumpMap={bumpTexture}
-          bumpScale={0.04}
+          bumpScale={0.06}
           specularMap={specTexture}
-          shininess={8}
+          shininess={10}
         />
       </mesh>
 
-      {/* Glow atmosphere */}
+      {/* Inner atmosphere – cool teal rim light */}
       <mesh>
-        <sphereGeometry args={[radius + 0.03, 64, 64]} />
-        <meshBasicMaterial color="#ff7f32" transparent opacity={0.08} />
+        <sphereGeometry args={[radius + 0.05, 64, 64]} />
+        <meshBasicMaterial
+          color="#22c55e"
+          transparent
+          opacity={0.08}
+          side={THREE.BackSide}
+        />
+      </mesh>
+
+      {/* Outer atmosphere halo – warm amber glow */}
+      <mesh>
+        <sphereGeometry args={[radius + 0.12, 64, 64]} />
+        <meshBasicMaterial
+          color="#fbbf24"
+          transparent
+          opacity={0.06}
+          side={THREE.BackSide}
+        />
       </mesh>
 
       {/* Country pins */}
@@ -241,6 +264,51 @@ function RotatingGlobe({ onReady }: { onReady?: () => void }) {
         <CountryPin key={c.id} country={c} radius={radius} />
       ))}
     </group>
+  );
+}
+
+function Starfield() {
+  const pointsRef = useRef<THREE.Points>(null);
+
+  const starGeometry = useMemo(() => {
+    const geometry = new THREE.BufferGeometry();
+    const starCount = 1200;
+    const positions = new Float32Array(starCount * 3);
+
+    for (let i = 0; i < starCount; i++) {
+      const r = 40 + Math.random() * 40;
+      const theta = Math.random() * 2 * Math.PI;
+      const phi = Math.acos(2 * Math.random() - 1);
+
+      const x = r * Math.sin(phi) * Math.cos(theta);
+      const y = r * Math.sin(phi) * Math.sin(theta);
+      const z = r * Math.cos(phi);
+
+      positions[i * 3] = x;
+      positions[i * 3 + 1] = y;
+      positions[i * 3 + 2] = z;
+    }
+
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    return geometry;
+  }, []);
+
+  useFrame((state) => {
+    if (!pointsRef.current) return;
+    const t = state.clock.elapsedTime * 0.01;
+    pointsRef.current.rotation.y = t;
+  });
+
+  return (
+    <points ref={pointsRef} geometry={starGeometry}>
+      <pointsMaterial
+        size={0.12}
+        sizeAttenuation
+        color="#e5e7eb"
+        transparent
+        opacity={0.85}
+      />
+    </points>
   );
 }
 
@@ -313,7 +381,7 @@ export default function GlobeAfrica() {
   }
 
   return (
-    <div className="w-full h-screen relative bg-gradient-to-b from-orange-900 via-red-800 to-amber-900">
+    <div className="w-full h-screen relative bg-gradient-to-b from-[#020617] via-[#020617] to-[#3b2715] african-pattern">
       {/* Modal on load */}
       {showInfo && (
         <div className="absolute top-8 left-1/2 -translate-x-1/2 z-20 pointer-events-auto">
@@ -392,24 +460,28 @@ export default function GlobeAfrica() {
       >
         <Suspense fallback={null}>
           <PerspectiveCamera makeDefault position={[0, 0, 7]} />
-          <ambientLight intensity={0.5} color="#FF8C00" />
+          {/* Global ambient tint */}
+          <ambientLight intensity={0.35} color="#fbbf24" />
+          {/* Warm "sun" key light */}
           <directionalLight
-            position={[5, 5, 5]}
-            intensity={1.2}
-            color="#FF6B35"
+            position={[6, 5, 4]}
+            intensity={1.4}
+            color="#f97316"
             castShadow
           />
+          {/* Cool fill from the opposite side for contrast */}
           <directionalLight
-            position={[-5, -4, -3]}
-            intensity={0.6}
-            color="#FFD700"
+            position={[-6, -4, -5]}
+            intensity={0.5}
+            color="#0ea5e9"
           />
 
-          {/* Replaced failing HDR environment with local-friendly lighting */}
-          <hemisphereLight args={[0xffe0a3, 0x2b1100, 0.9]} />
-          <pointLight position={[0, 3, 6]} intensity={1.0} color="#FFD39A" />
-          <pointLight position={[0, -3, -6]} intensity={0.6} color="#FFA64D" />
+          {/* Local-friendly ambient mix */}
+          <hemisphereLight args={[0xfacc15, 0x111827, 0.7]} />
+          <pointLight position={[0, 4, 7]} intensity={0.8} color="#fde68a" />
+          <pointLight position={[0, -4, -7]} intensity={0.5} color="#fb923c" />
 
+          <Starfield />
           <RotatingGlobe />
 
           <OrbitControls
