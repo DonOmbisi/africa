@@ -1,12 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Ignore TypeScript and ESLint errors during build
+  // Ignore TypeScript errors during build
   typescript: {
     ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
   },
   // Handle webpack issues with blockchain libraries
   webpack: (config, { isServer }) => {
@@ -31,6 +28,8 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
+  // Add empty turbopack config to silence warning
+  turbopack: {},
   images: {
     remotePatterns: [
       {
